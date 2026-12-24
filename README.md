@@ -26,6 +26,24 @@ Streamlit. It runs on phones, tablets, laptops, and desktop computers.
 
 ## Run locally
 
+The easiest Windows launch is:
+
+```powershell
+.\run.bat
+```
+
+The launcher asks whether to open in Desktop or Mobile mode, starts Streamlit,
+and opens a browser window sized for that choice.
+
+You can also choose a mode directly:
+
+```powershell
+.venv\Scripts\python.exe launch.py --device desktop
+.venv\Scripts\python.exe launch.py --device mobile
+```
+
+For a manual launch:
+
 ```powershell
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
