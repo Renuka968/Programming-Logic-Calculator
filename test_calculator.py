@@ -40,7 +40,7 @@ class CalculatorTests(unittest.TestCase):
 
     def test_unsupported_operator(self) -> None:
         with self.assertRaises(ValueError):
-            self.calculator.calculate(Decimal("8"), "%", Decimal("2"))
+            self.calculator.calculate(Decimal("8"), "&", Decimal("2"))
 
     def test_invalid_number(self) -> None:
         with self.assertRaises(ValueError):

@@ -1,6 +1,8 @@
-"""A small command-line calculator for learning programming logic."""
+"""Backward-compatible command-line calculator API."""
 
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
+
+from logiclab.engine import CalculationError, parse_number as _parse_number
 
 
 class Calculator:
@@ -17,19 +19,19 @@ class Calculator:
             if right == 0:
                 raise ZeroDivisionError("Cannot divide by zero.")
             return left / right
+        if operator == "%":
+            return left % right
+        if operator == "^":
+            return left ** right
         raise ValueError(f"Unsupported operator: {operator}")
 
 
 def parse_number(value: str) -> Decimal:
     """Convert a user-entered number to a Decimal."""
     try:
-        number = Decimal(value)
-    except InvalidOperation as error:
-        raise ValueError("Please enter a valid number.") from error
-
-    if not number.is_finite():
-        raise ValueError("Please enter a finite number.")
-    return number
+        return _parse_number(value)
+    except CalculationError as error:
+        raise ValueError(str(error)) from error
 
 
 def format_result(value: Decimal) -> str:
